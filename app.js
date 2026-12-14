@@ -58,9 +58,48 @@ function label(i){
  return i<22?'A · Câu '+(i+1):i<34?'B · Câu '+(1+Math.floor((i-22)/4))+'abcd'[(i-22)%4]:'C · Câu '+(i-33)
 }
 function correct(x,v){return x.type==='C'?Number(v)===Number(x.a):x.a===v}
+// Mỗi dòng theo thứ tự ba phương án nhiễu trong questions.js, trước khi xáo trộn.
+const hints={
+0:['Đảo đoạn vẫn giữ C và chỉ đổi thứ tự các đoạn.','Lặp đoạn phải xuất hiện thêm một bản sao, trong khi C đã biến mất.','Chuyển đoạn tương hỗ cần có sự trao đổi giữa hai NST không tương đồng. Đề chỉ cho thấy mất C.'],
+1:['Mất đoạn sẽ làm thiếu một phần, ở đây lại có thêm C.','Đảo đoạn đổi thứ tự nhưng không làm C xuất hiện hai lần.','Thể ba thừa cả một NST. Ở đây chỉ có một đoạn trên NST được lặp lại.'],
+2:['Đảo BCD sẽ cho ADCBEFG, trong khi B vẫn ở vị trí thứ hai.','Đảo DEF sẽ cho ABCFEDG, khi đó C vẫn ở vị trí thứ ba.','Đảo BCDE sẽ cho AEDCBFG, làm B đổi vị trí.'],
+3:['Đảo đoạn là một đoạn quay ngược ngay trên NST ban đầu.','Tự đa bội làm tăng số bộ NST của cùng loài, còn ở đây hai NST chỉ đổi đoạn.','Nhân đôi cả bộ NST sẽ tăng số lượng NST. Trao đổi đoạn không làm nhân đôi bộ NST.'],
+4:['2n − 2 là thiếu hai chiếc, còn thể một chỉ thiếu một chiếc.','2n + 1 là thừa một chiếc, tức thể ba.','3n là ba bộ NST hoàn chỉnh, tức thể tam bội.'],
+5:['2n + 1 chỉ thừa một chiếc ở một cặp nên thuộc lệch bội.','4n có bốn bộ NST. Bốn là số chẵn.','2n − 1 là thiếu một chiếc ở một cặp nên thuộc lệch bội.'],
+6:['Mất đoạn có thể làm mất các gene trên đoạn đó.','Lặp đoạn làm tăng số bản sao của các gene trên đoạn lặp.','Thể không mất cả một cặp NST, không phải chỉ thay đổi thứ tự gene.'],
+7:['Thể tam bội có ba bộ NST hoàn chỉnh. Với n = 7, phải có 3n = 21 NST.','Thể một là thiếu một NST ở một cặp, nên 2n − 1 = 14 − 1 = 13 NST. Đề cho thừa một chiếc.','Thể tứ bội có bốn bộ NST hoàn chỉnh. Với n = 7, phải có 4n = 28 NST.'],
+8:['Cây tam bội vẫn mang DNA trong ba bộ NST.','Cây tam bội vẫn nguyên phân để sinh trưởng. Khó khăn chủ yếu xuất hiện khi tạo giao tử.','Tam bội làm tăng số bộ NST, không đồng nghĩa với mất các gene hình thành hạt.'],
+9:['3n cần thêm cả một bộ n. Giao tử n + 1 chỉ thừa một chiếc.','2n − 1 cần một giao tử thiếu một chiếc khi giao tử kia bình thường.','2n + 2 cần thừa tổng cộng hai chiếc, nhưng chỉ một giao tử thừa một chiếc.'],
+13:['Một nhân tố là phần mỗi giao tử mang theo. Cây con nhận nhân tố từ cả hai bên.','Tính trạng là đặc điểm quan sát được. Mendel dùng nhân tố di truyền để giải thích sự di truyền đặc điểm ấy.','Kiểu hình là kết quả biểu hiện của các tính trạng, không phải đơn vị di truyền.'],
+14:['Lai với AA luôn cho con có A nên không phân biệt được AA và Aa qua màu hoa.','Cây Aa cho cả A và a. Trong phép lai phân tích, cây kiểm tra phải chỉ cho a để kiểu hình con phản ánh giao tử của cây cần xét.','Cây tím có thể là AA. Nếu vậy, mọi con đều tím dù cây cần kiểm tra là AA hay Aa.'],
+15:['3 : 1 là tỉ lệ kiểu hình khi trội hoàn toàn, còn cách viết này bỏ sót Aa.','Tỉ lệ này ứng với Aa × aa. Trong phép lai đề cho, cả hai bên đều có thể truyền A.','100% Aa xảy ra ở AA × aa. Ở đây cả hai bên có thể cùng truyền A hoặc cùng truyền a.'],
+16:['50% là xác suất nhận riêng A hoặc riêng b. Giao tử Ab phải nhận đồng thời cả hai.','75% là xác suất nhận A hoặc b hoặc cả hai, bao gồm cả AB và ab.','12,5% tương ứng ba lần nhân 1/2, trong khi chỉ có hai cặp dị hợp.'],
+17:['9 : 3 : 3 : 1 cần cả hai bên cùng dị hợp hai cặp gene trong mô hình này.','3 : 1 thường gặp khi Aa tự thụ và trội hoàn toàn. Ở đây xét hai tính trạng trong phép lai phân tích.','1 : 2 : 1 là tỉ lệ kiểu gene ở Aa × Aa. Ở đây bên aabb chỉ cho một loại giao tử.'],
+18:['1/2 là tỉ lệ Aa trong toàn bộ đời con. Đề chỉ xét nhóm có kiểu hình trội.','1/4 là tỉ lệ AA hoặc aa tính riêng trên toàn bộ đời con.','3/4 là tỉ lệ có kiểu hình trội trong toàn bộ đời con. Đây chính là nhóm dùng làm mẫu số.'],
+19:['Hai allele giữ bản sắc riêng nên có thể tách nhau khi tạo giao tử.','Khi thụ tinh, NST từ hai giao tử cùng có mặt trong hợp tử.','Tính trội chi phối biểu hiện kiểu hình, không làm gene nhân đôi thêm.'],
+22:['Đồng trội biểu hiện đồng thời cả hai đặc điểm. Màu hồng là một màu trung gian.','Nếu trội hoàn toàn, hoa dị hợp sẽ đỏ hoặc trắng như một bên bố mẹ.','Đề cho kiểu gene Rr với hai allele ở cây con. Màu trung gian không phải dấu hiệu truyền qua Y.'],
+23:['Nếu Iᴬ át hoàn toàn Iᴮ thì kiểu hình sẽ là nhóm A.','Nếu Iᴮ át hoàn toàn Iᴬ thì kiểu hình sẽ là nhóm B.','Nếu cả hai bất hoạt thì không tạo được đồng thời kháng nguyên A và B.'],
+24:['Đa allele nói về số dạng của một gene trong quần thể, không cho biết số tính trạng bị ảnh hưởng.','Tính lặn mô tả cách allele biểu hiện ở thể dị hợp, không cho biết số tính trạng.','Một nhóm liên kết gồm nhiều gene trên cùng NST. Đề chỉ xét một gene.'],
+25:['7/16 là phần hoa không đỏ vì thiếu A hoặc B trội.','3/16 ứng với một nhóm như A–bb, thiếu B trội nên không đỏ.','1/16 là xác suất aabb, thiếu cả hai allele trội.'],
+26:['90 cm ứng với hai allele trội. BB đóng góp hai allele, còn Aa đóng góp thêm một.','100 cm đòi hỏi bốn allele trội. Trong Aa có một a lặn.','85 cm chỉ tính một allele trội và bỏ sót hai B.'],
+29:['Con trai XY đã nhận Y từ bố nên không nhận thêm X từ bố.','Nhận một X từ mỗi bên sẽ tạo XX, trong khi đề cho XY.','Với tổ hợp XY, nguồn gốc của X đã xác định vì mẹ chỉ truyền X và bố đã truyền Y.'],
+30:['Gà trống ZZ có hai NST giới tính giống nhau nên chỉ cho tinh trùng mang Z.','Gà trống chỉ truyền Z nên chỉ một giới tạo hai loại giao tử xét theo NST giới tính.','Gà mái có Z và W khác nhau, nên có thể tạo hai loại trứng.'],
+31:['Mẹ XX không có Y để truyền cho con trai.','Con gái XX nhận X từ bố, vì vậy không nhận vùng riêng của Y.','Mẹ XX không mang gene nằm trên vùng riêng của Y.'],
+32:['Đề đang xét nam XY, chỉ có một X.','Allele vẫn là allele lặn. Điểm khác biệt là nó không có allele cùng locus che lấp.','Không thể gán tính lặn cho toàn bộ gene trên Y. Điều cần xét là Y có bản sao tương ứng hay không.'],
+33:['XY là tổ hợp thường gặp ở ruồi giấm đực.','ZW là tổ hợp ở giới cái của hệ ZW, chẳng hạn gà mái.','ZZ là tổ hợp ở giới đực của hệ ZW, chẳng hạn gà trống.'],
+34:['Bố chỉ có Xᵃ nên không thể truyền Xᴬ cho con gái.','Mẹ chỉ có Xᴬ nên không thể truyền Xᵃ cho con gái.','XᴬY là con trai nhận Y từ bố. Đề hỏi con gái.'],
+35:['25% là khi tính trên tổng số con với xác suất hai giới bằng nhau. Đề đã giới hạn ở con trai.','Mẹ có Xᵃ nên có thể truyền Xᵃ cho con trai.','Mẹ cũng có Xᴬ nên không phải mọi con trai đều nhận Xᵃ.'],
+36:['Kết quả của một tính trạng không cho phép suy ra vị trí của mọi gene.','Sự khác nhau giữa các giới chưa chứng minh bố mẹ đồng hợp hay trội.','Với mô hình này, đổi giới của bố mẹ không làm thay đổi tỉ lệ kiểu hình theo giới.'],
+40:['Các gene cùng quy định một tính trạng vẫn có thể nằm trên các NST khác nhau.','Tính trội mô tả sự biểu hiện của allele. Vị trí gene mới quyết định nhóm liên kết.','Các gene trên các cặp NST khác nhau thuộc các nhóm liên kết khác nhau.'],
+41:['6 là kết quả khi chia đôi 12, nhưng 12 đã là số NST trong một bộ đơn bội.','12 là n. Đề hỏi bộ lưỡng bội gồm hai bộ đơn bội.','48 tương ứng bốn bộ đơn bội, trong khi đề chỉ hỏi hai bộ.'],
+42:['Ab và aB là hai tổ hợp mới so với AB/ab. Liên kết hoàn toàn không tạo hai loại này.','aB là tổ hợp mới, còn tổ hợp ab ban đầu lại bị bỏ sót.','NST mang ab cũng đi vào giao tử, nên không thể chỉ có AB.'],
+43:['20% là tổng của cả hai loại giao tử tái tổ hợp AB và ab.','40% là tỉ lệ của từng loại giao tử ban đầu Ab hoặc aB.','80% là tổng của hai loại giao tử ban đầu Ab và aB.']
+}
 function explain(x,v){
- let ok=correct(x,v)
- return `<div class="${ok?'good':'bad'}"><b>${ok?'✓ Chính xác':'Chưa đúng'} · ${x.a}</b>${ok?'':`<p>Bạn chọn ${v}</p>`}<p>${x.why}</p></div>`
+ const ok=correct(x,v)
+ const hint=hints[x.id]?.[x.options.indexOf(v)-1]
+ const reason=!ok&&hint ? `<p>${hint}</p>` : ''
+ return `<div class="${ok?'good':'bad'}"><b>${ok?'✓ Chính xác':'Chưa đúng'} · ${x.a}</b>${ok?'':`<p>Bạn chọn <strong>${v}</strong>.</p>`}${reason}<p>${x.why}</p></div>`
 }
 function render(){
  clearTimeout(timer)
