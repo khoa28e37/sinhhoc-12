@@ -26,14 +26,14 @@ function helix(){
 function home(){
  clearTimeout(timer)
  let count=bank.filter(x=>state.seen[x.id]).length
- app.innerHTML=`<section class="hero">${helix()}<h1>Ôn tập di truyền học</h1>
+ app.innerHTML=`<a id="library" href="de.html"><span>Đề gốc & chuyên đề <small>7 đề thi · Bài 8–11 · 403 câu có lời giải</small></span>→</a><section class="hero">${helix()}<h1>Ôn tập di truyền học</h1>
  <p>Thử sức với 10 câu ngẫu nhiên, rồi xem lời giải sau từng câu.</p>
  <button class="primary" onclick="start(shuffle(bank).slice(0,10))">Luyện nhanh　→</button></section>
  <div class="grid"><section><h2>Luyện theo chủ đề</h2>
  ${names.map((name,t)=>{
  let pool=bank.filter(x=>x.t===t)
  return `<button class="topic" onclick="start(shuffle(bank.filter(x=>x.t===${t})))"><b class="badge">${t?t+7:'ĐB'}</b><span>${name}<small>${pool.filter(x=>state.seen[x.id]).length}/${pool.length} câu và ý đã làm đúng</small></span>›</button>`
- }).join('')}</section><aside><section><h2>Tiến độ của bạn</h2>
+ }).join('')}</section><aside><section><h2>Tiến độ luyện nhanh và chủ đề</h2>
  <strong>${count} / ${bank.length}</strong> câu và ý đã làm đúng${progress(count,bank.length)}
  <button onclick="start(wrong())" ${wrong().length?'':'disabled'}>Ôn câu sai · ${wrong().length}</button></section>
  <section><h2>Thi thử cuối kì</h2><p>22 câu trắc nghiệm<br>3 câu đúng/sai × 4 ý<br>6 câu điền số</p><small>Xem điểm và lời giải sau khi nộp bài.</small>
