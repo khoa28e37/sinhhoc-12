@@ -7,14 +7,14 @@ const bank = `
 0|Kí hiệu nào chỉ thể một ở loài lưỡng bội?|2n − 1|Một cặp chỉ còn một chiếc, nên tổng số giảm một. Nếu mất cả cặp thì đó là thể không.|2n − 2|2n + 1|3n
 0|Trường hợp nào là đa bội lẻ?|3n|Có ba bộ đơn bội nguyên vẹn. Thêm một NST riêng lẻ vào 2n chỉ tạo thể ba.|2n + 1|4n|2n − 1
 0|Dạng biến đổi nào thường giữ nguyên số lượng gene nhưng đổi trật tự gene trên một NST?|Đảo đoạn|Một đoạn quay 180° rồi nối lại. Nếu điểm gãy ở giữa các gene, số gene được bảo toàn nhưng thứ tự bị đảo.|Mất đoạn|Lặp đoạn|Thể không
-0|Loài 2n = 14 có cá thể mang 8 + 7 NST do thừa một chiếc ở một cặp. Đây là gì?|Thể ba|15 = 14 + 1. Thể tam bội phải có 3 × 7 = 21 NST.|Thể tam bội|Thể một|Thể tứ bội
+0|Loài 2n = 14 có cá thể mang 8 + 7 NST do thừa một chiếc ở một cặp. Đây là gì?|Thể ba|Có 8 + 7 = 15 NST, tức 2n + 1. Cặp bị thừa có 3 chiếc nên gọi là thể ba.|Thể tam bội|Thể một|Thể tứ bội
 0|Vì sao cây tam bội thường ít hạt?|Giảm phân khó tạo giao tử cân bằng|Ba chiếc tương đồng khó phân chia đều về hai cực, nên nhiều giao tử bị mất cân bằng NST.|Tế bào mất toàn bộ DNA|Không thể nguyên phân|Không có gene quy định hạt
 0|Giao tử n + 1 kết hợp với giao tử n bình thường tạo hợp tử nào?|2n + 1|Cộng số NST của hai giao tử được n + 1 + n = 2n + 1, tức thể ba.|3n|2n − 1|2n + 2
 0|Loài 2n = 24. Thể một có bao nhiêu NST trong tế bào sinh dưỡng?|23|Thể một thiếu đúng một NST. Thay 2n = 24 vào 2n − 1 được 23.
 0|Loài 2n = 14. Thể tứ bội có bao nhiêu NST trong tế bào sinh dưỡng?|28|Một bộ có n = 7 chiếc. Bốn bộ có 4 × 7 = 28 chiếc.
 0|Loài 2n = 16 có tối đa bao nhiêu dạng thể ba đơn, xét theo cặp bị thừa?|8|Có 8 cặp tương đồng. Mỗi lần chọn một cặp để thừa một chiếc cho một dạng thể ba.
 1|Theo Mendel, mỗi tính trạng ở cây đậu Hà Lan do yếu tố nào quy định?|Một cặp nhân tố di truyền|Mỗi bên bố mẹ truyền một nhân tố. Hai nhân tố cùng tồn tại và phân li khi hình thành giao tử.|Một nhân tố duy nhất|Một cặp tính trạng|Toàn bộ kiểu hình
-1|Muốn xác định cây hoa tím mang AA hay Aa khi A trội hoàn toàn, cần lai với cây nào?|aa|Cây aa chỉ cho a. Nếu xuất hiện cây con aa, cây tím đã cho a nên phải là Aa.|AA|Aa|Bất kì cây hoa tím nào
+1|Để thực hiện phép lai phân tích cây hoa tím (AA hoặc Aa, A trội hoàn toàn), cần lai với cây nào?|aa|Cây aa chỉ cho a. Nếu xuất hiện cây con aa, cây tím đã cho a nên phải là Aa.|AA|Aa|Bất kì cây hoa tím nào
 1|Aa × Aa cho tỉ lệ kiểu gene nào khi phân li bình thường?|1 AA : 2 Aa : 1 aa|Mỗi bên cho A và a với xác suất bằng nhau. Có hai cách tạo Aa, một cách tạo AA và một cách tạo aa.|3 AA : 1 aa|1 Aa : 1 aa|100% Aa
 1|AaBb phân li độc lập. Giao tử Ab chiếm bao nhiêu?|25%|Xác suất nhận A là 1/2 và nhận b là 1/2. Nhân hai xác suất độc lập được 1/4.|50%|75%|12,5%
 1|AaBb × aabb, phân li độc lập và trội hoàn toàn ở cả hai locus, mỗi gene quy định một tính trạng. Tỉ lệ kiểu hình là gì?|1 : 1 : 1 : 1|Cơ thể dị hợp cho bốn loại giao tử bằng nhau. Bên aabb chỉ cho ab nên mỗi loại giao tử tạo một kiểu hình riêng.|9 : 3 : 3 : 1|3 : 1|1 : 2 : 1
